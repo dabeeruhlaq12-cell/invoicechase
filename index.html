@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>InvoiceChase: get paid on time</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%230f766e%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2744%27%20font-family%3D%27Arial%2Csans-serif%27%20font-size%3D%2736%27%20font-weight%3D%27700%27%20text-anchor%3D%27middle%27%20fill%3D%27white%27%3EI%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="lib/base.css"><style>:root{--accent:#0f766e}.draft{white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14px}</style></head>
+<body><header class="top"><h1>InvoiceChase</h1><span class="tag">Polite, then firm, then final. Never forget an unpaid invoice.</span><span class="spacer"></span><button id="newBtn" class="primary">+ Invoice</button></header>
+<main>
+<div class="grid g4" id="stats"></div>
+<div class="tabs noprint" id="tabs"><button data-t="queue" class="on">Reminders due</button><button data-t="list">Invoices</button><button data-t="age">Ageing &amp; clients</button><button data-t="settings">Settings &amp; data</button></div>
+<section id="queue"></section><section id="list" class="hide"></section><section id="age" class="hide"></section>
+<section id="settings" class="hide card"><h2>Settings</h2>
+<div class="row"><div><label>Your name / company (signature)</label><input id="sender"></div><div><label>Late fee % per 30 days</label><input id="rate" type="number" step="0.1" min="0"></div><div><label>Grace days</label><input id="grace" type="number" min="0"></div><div><label>Flat late fee</label><input id="flat" type="number" min="0"></div><button id="saveSet" class="auto primary" style="align-self:end">Save</button></div>
+<p class="muted">Only charge late fees your contract or local law allows.</p>
+<h3>Import invoices (CSV)</h3><p class="muted">Columns: number, client, contact, email, phone, issued, due (YYYY-MM-DD), amount, currency, paid, notes</p><input type="file" id="csvFile" accept=".csv"><div id="importMsg" class="muted"></div>
+<h3>Export</h3><div class="row"><button id="expCsv" class="auto">Export CSV</button><button id="expJson" class="auto">Backup JSON</button><label class="btn auto">Restore<input type="file" id="restore" accept=".json" class="hide"></label><button id="sample" class="auto">Load sample data</button><button id="wipe" class="auto">Delete all</button></div></section>
+</main>
+<dialog id="dlg"><form method="dialog" id="form"><h2 id="dlgT">Invoice</h2>
+<div class="row"><div><label>Invoice number</label><input name="number" required></div><div><label>Client</label><input name="client" required></div></div>
+<div class="row"><div><label>Contact name</label><input name="contact"></div><div><label>Email</label><input name="email" type="email"></div><div><label>WhatsApp / phone</label><input name="phone"></div></div>
+<div class="row"><div><label>Issued</label><input name="issued" type="date" required></div><div><label>Due</label><input name="due" type="date" required></div><div><label>Amount</label><input name="amount" type="number" step="any" min="0" required></div><div><label>Currency</label><input name="currency" maxlength="3" value="USD"></div></div>
+<label>Notes</label><input name="notes"><div class="row" style="margin-top:12px"><button value="cancel" formnovalidate class="auto">Cancel</button><span></span><button value="ok" class="auto primary">Save</button></div></form></dialog>
+<dialog id="payDlg"><form method="dialog"><h2>Record payment</h2><div class="row"><div><label>Date</label><input id="payDate" type="date"></div><div><label>Amount</label><input id="payAmt" type="number" step="any"></div></div><div class="row" style="margin-top:12px"><button value="cancel" class="auto">Cancel</button><span></span><button value="ok" class="auto primary">Save</button></div></form></dialog>
+<dialog id="stDlg" style="max-width:860px"><pre class="out" id="stOut"></pre><div class="row"><button id="stCopy" class="auto">Copy</button><button id="stDl" class="auto">Download .md</button><span></span><button onclick="this.closest('dialog').close()" class="auto">Close</button></div></dialog>
+<footer class="foot">Data stays in this browser. Back up from Settings &amp; data.</footer>
+<script type="module" src="app.js"></script></body></html>
